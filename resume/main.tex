@@ -78,7 +78,7 @@
   \item \textbf{Languages:} JavaScript, TypeScript, Python, Java, SQL
   \item \textbf{Frontend:} React.js, Next.js, Tailwind CSS, Zustand (State Management)
   \item \textbf{Backend:} Node.js, Express.js, Next.js API Routes, FastAPI, RESTful APIs, JWT Authentication
-  \item \textbf{AI \& LLM:} OpenAI API, RAG, Vector Databases (Chroma), Prompt Engineering, LLM Evaluation (Precision/Recall/F1)
+  \item \textbf{AI \& LLM:} OpenAI API, RAG, Vector Search (Chroma, pgvector), Ollama, Prompt Engineering, LLM Evaluation (Precision/Recall/F1)
   \item \textbf{Databases:} MongoDB (Mongoose), PostgreSQL, MySQL, SQLite
   \item \textbf{DevOps \& Tools:} Git, GitHub Actions, CI/CD, Docker, AWS, Linux (Bash), Claude Code
 \end{itemize}
@@ -109,12 +109,12 @@
 
 \vspace{0.8mm}
 
-\textbf{JobPilot: AI Job Discovery \& Company Research Agent} \hfill \href{https://jobpilot-sigma-rose.vercel.app/}{\textbf{[Live]}} \textbar\ \href{https://github.com/akashkuushwahaa/job-pilot}{\textbf{[GitHub]}} \\
-{\small\textit{Next.js 16, React 19, TypeScript, GPT-4o, PostgreSQL, Browserbase, Stagehand, Adzuna API}}
+\textbf{Shortlist: Self-Hosted AI Job Search Agent} \hfill \href{https://shortlist-five-virid.vercel.app}{\textbf{[Live]}} \textbar\ \href{https://github.com/akashkuushwahaa/Self-Hosted-AI-Job-Search-Agent}{\textbf{[GitHub]}} \\
+{\small\textit{TypeScript, Next.js, PostgreSQL, pgvector, Ollama, pg-boss, Playwright, MCP}}
 \begin{itemize}
-  \item Built and deployed a full-stack AI job agent that discovers live postings and scores each 0--100 against the user's resume, surfacing matched and missing skills.
-  \item Automated company research with a headless browser session that crawls employer pages into a structured dossier; each phase degrades gracefully, so a dead link costs one section, not the run.
-  \item Designed a four-table relational schema with per-user row-level security, plus PDF resume parsing and generation and a dashboard charting activity from the database rather than analytics events.
+  \item Built a job search agent over live postings from 45 companies' career boards: hybrid search (full-text and pgvector, reciprocal rank fusion) and fit scores from a local LLM, with seniority and location rules enforced in code.
+  \item Checked model output against its source: company briefs and tailored resume points keep only claims backed by the crawled pages or the user's resume.
+  \item Ran ingest, embedding and scoring daily on a Postgres-backed queue with live progress over server-sent events, and shipped a free public demo on Postgres compiled to WASM.
 \end{itemize}
 
 % ---------------- Education ----------------

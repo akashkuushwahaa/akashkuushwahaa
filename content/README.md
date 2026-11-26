@@ -12,7 +12,7 @@ enough to be worth using.
 
     $ ls projects/          list the work
     $ cat about.md          who I am
-    $ open job-pilot        launch a live demo
+    $ open shortlist        launch a live demo
     $ neofetch              the usual
     $ help                  everything else
 

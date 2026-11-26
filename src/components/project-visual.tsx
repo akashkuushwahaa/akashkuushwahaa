@@ -2,7 +2,7 @@ import { ProjectMedia } from "@/components/project-media";
 import { cn } from "@/lib/utils";
 import Image, { type StaticImageData } from "next/image";
 import { Children, type CSSProperties } from "react";
-import jobPilotShot from "../../public/job-pilot.png";
+import shortlistShot from "../../public/shortlist.png";
 import assistantShot from "../../public/job-application-assistant.png";
 
 interface Props {
@@ -19,6 +19,10 @@ const MEDIA: Record<string, { src: string; label: string }> = {
         src: "/code-review-demo.mp4",
         label: "Code Review Agent demo",
     },
+    shortlist: {
+        src: "/shortlist-demo.mp4",
+        label: "Shortlist demo",
+    },
 };
 
 // Where a real screenshot of the shipped product exists it replaces the
@@ -28,10 +32,10 @@ const SHOTS: Record<
     string,
     { src: StaticImageData; alt: string; label: string }
 > = {
-    "job-pilot": {
-        src: jobPilotShot,
-        alt: "The Job Pilot landing page, with a dashboard preview showing jobs found, average match rate, and companies researched",
-        label: "jobpilot-sigma-rose.vercel.app",
+    shortlist: {
+        src: shortlistShot,
+        alt: "Shortlist's For you page: jobs with fit scores, the model's reason, and matched and missing skills",
+        label: "shortlist-five-virid.vercel.app",
     },
     "job-application-assistant": {
         src: assistantShot,
@@ -413,14 +417,14 @@ export function ProjectVisual({ slug, className, interactive }: Props) {
             <span className="absolute left-5 top-4 font-mono text-[11px] sm:text-sm uppercase tracking-label text-muted-foreground sm:left-8 sm:top-6">
                 {shot ? "Shipped product" : "Illustrative workflow"}
             </span>
-            {shot ? (
-                <Shot {...shot} priority={interactive} />
-            ) : media ? (
+            {media ? (
                 <ProjectMedia
                     src={media.src}
                     label={media.label}
-                    poster={<Visual />}
+                    poster={shot ? <Shot {...shot} priority /> : <Visual />}
                 />
+            ) : shot ? (
+                <Shot {...shot} />
             ) : (
                 <Visual />
             )}
