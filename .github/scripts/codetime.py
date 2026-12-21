@@ -16,6 +16,7 @@ import datetime
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 
 BASE_URL = "https://api.wakatime.com/api/v1"
@@ -33,8 +34,12 @@ def fetch_all_time():
         f"{BASE_URL}/users/current/all_time_since_today",
         headers={"Authorization": f"Basic {auth}"},
     )
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.load(resp)["data"]
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return json.load(resp)["data"]
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors="replace")[:500]
+        raise SystemExit(f"WakaTime HTTP {e.code}: {body}")
 
 
 def main():
