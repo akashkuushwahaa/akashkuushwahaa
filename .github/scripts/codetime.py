@@ -6,12 +6,13 @@ line like:
 
     > ⏱️ **39 hrs 24 mins** of tracked coding · since 13 Jun 2026 · **50 days** in
 
-Data source: WakaTime (WAKATIME_API_KEY secret). Wakapi holds the same data,
+Data source: WakaTime, via a personal OAuth token (wakatime.com/oauth) in the
+WAKATIME_API_KEY secret; plain API keys now only work in editor plugins.
+Wakapi holds the same data,
 so this can be pointed at https://wakapi.dev/api/compat/wakatime/v1 later by
 swapping BASE_URL and the key.
 """
 
-import base64
 import datetime
 import json
 import os
@@ -28,11 +29,10 @@ MARKER = re.compile(
 
 
 def fetch_all_time():
-    key = os.environ["WAKATIME_API_KEY"]
-    auth = base64.b64encode(key.encode()).decode()
+    token = os.environ["WAKATIME_API_KEY"]
     req = urllib.request.Request(
         f"{BASE_URL}/users/current/all_time_since_today",
-        headers={"Authorization": f"Basic {auth}"},
+        headers={"Authorization": f"Bearer {token}"},
     )
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
