@@ -1,126 +1,83 @@
-\documentclass[11pt,a4paper,sans]{moderncv}
-
-% ---------------- Style ----------------
-\moderncvstyle{banking}
-\moderncvcolor{black}
-\name{Akash}{Kushwaha}
-\nopagenumbers{}
-
-% ---------------- Encoding & Layout ----------------
-\usepackage[utf8]{inputenc}
-\usepackage[
-  top=0.5cm,
-  bottom=0.5cm,
-  left=1.0cm,
-  right=1.0cm
-]{geometry}
-
-\usepackage{enumitem}
-\usepackage{hyperref}
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=0.6in,top=0.42in,bottom=0.35in]{geometry}
+\usepackage{fontspec}
+% Latin Modern Sans loaded by file (Tectonic has no system font), with the same optical sizes the name lookup picks
+\setmainfont{lmsans10}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-oblique,BoldItalicFont=*-boldoblique,
+  UprightFeatures={SizeFeatures={{Size=-8.5,Font=lmsans8-regular},{Size=8.5-9.5,Font=lmsans9-regular},{Size=9.5-11,Font=lmsans10-regular},{Size=11-15,Font=lmsans12-regular},{Size=15-,Font=lmsans17-regular}}},
+  ItalicFeatures={SizeFeatures={{Size=-8.5,Font=lmsans8-oblique},{Size=8.5-9.5,Font=lmsans9-oblique},{Size=9.5-,Font=lmsans10-oblique}}}]
 \usepackage{xcolor}
-% moderncv 2.6+ loads fontawesome6 itself, and loading fontawesome5 on top
-% of it clashes; older moderncv loads fontawesome5, where this is a no-op.
-\makeatletter
-\@ifpackageloaded{fontawesome6}{}{\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}}
-\makeatother
-% Font Awesome 6 renamed map-marker to location-dot; keep the old name.
-\providecommand{\faMapMarker}{\faLocationDot}
-
-\setlength{\hintscolumnwidth}{2.5cm}
+\definecolor{lk}{HTML}{2A6CB8}
+\definecolor{sub}{HTML}{444444}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
-
-% -------- One-page fit knobs --------
-% If the resume still spills to page 2, lower linespread to 0.96, then 0.94.
-% If it ends up with too much empty space at the bottom, raise it back to 1.0.
-\linespread{1.0}
-
-% -------- Simple Bullet Style --------
-\setlist[itemize]{
-  leftmargin=0.45cm,
-  itemsep=0pt,
-  topsep=1pt,
-  parsep=0pt,
-  label=\textbullet
-}
-
-% Custom Link Color
-\definecolor{linkcolor}{rgb}{0.1, 0.4, 0.7}
-\hypersetup{
-    colorlinks=true,
-    urlcolor=linkcolor,
-    linkcolor=linkcolor
-}
-
-% Disable default moderncv header
-\renewcommand*{\makecvtitle}{}
-
+\renewcommand{\baselinestretch}{1.0}
+\titleformat{\section}{\large}{}{0pt}{}[\vspace{-6pt}\rule{\linewidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\setlist[itemize]{leftmargin=1.1em,itemsep=1pt,topsep=2pt,parsep=0pt,label=\textbullet}
+\newcommand{\lnk}[2]{\href{#1}{\textcolor{lk}{#2}}}
+\newcommand{\hl}[2]{\textbf{#1}\hfill #2\par}
+\newcommand{\stack}[1]{{\footnotesize\textcolor{sub}{\textit{#1}}}\par\vspace{1pt}}
 \begin{document}
-
-% ========== CUSTOM FULL-WIDTH HEADER ==========
+\fontsize{9.6}{11.4}\selectfont
 \begin{center}
-    {\Huge\bfseries Akash Kushwaha}\\[1.2ex]\small
-    \faEnvelope\ \href{mailto:akashkuushwahaa@gmail.com}{akashkuushwahaa@gmail.com}\quad\textbar\quad
-    \faPhone\ +91 76986 50093\quad\textbar\quad
-    \faMapMarker\ Ahmedabad, Gujarat, India\\[0.5ex]
-    \faLinkedin\ \href{https://linkedin.com/in/akashkuushwahaa}{linkedin.com/in/akashkuushwahaa} \quad\textbar\quad
-    \faGithub\ \href{https://github.com/akashkuushwahaa}{github.com/akashkuushwahaa} \quad\textbar\quad
-    \faGlobe\ \href{https://akashkuushwahaa.vercel.app}{akashkuushwahaa.vercel.app}
+{\fontsize{22}{26}\selectfont Akash Kushwaha}\\[4pt]
+{\small AI / Full-Stack Engineer $\cdot$ B.E. CSE (AI \& ML), 2027}\\[3pt]
+{\small \lnk{mailto:akashkuushwahaa@gmail.com}{akashkuushwahaa@gmail.com} \quad|\quad +91-7698650093 \quad|\quad Ahmedabad, Gujarat, India}\\[2pt]
+{\small \lnk{https://linkedin.com/in/akashkuushwahaa}{linkedin.com/in/akashkuushwahaa} \quad|\quad \lnk{https://github.com/akashkuushwahaa}{github.com/akashkuushwahaa} \quad|\quad \lnk{https://akashkuushwahaa.vercel.app}{akashkuushwahaa.vercel.app}}
 \end{center}
 
-% ---------------- Summary ----------------
 \section{Professional Summary}
-\textbf{AI Engineer} building \textbf{LLM applications, agents, and evaluation pipelines} in \textbf{TypeScript, JavaScript, Python, React.js, Next.js, and Node.js}. Shipped full-stack dashboard features during a three-month SDE internship, owning both the Next.js API routes behind them and the React interfaces on top, and built a lens-based code-review agent, shipped as a GitHub App, whose verifier lifts security precision to 1.00 on a labeled evaluation set.
+B.E. CSE (AI \& ML) student. Built a code-review agent whose verifier raised security precision from \textbf{0.87 to 1.00} on a labelled eval set.
+Works in \textbf{Python, FastAPI, Next.js, TypeScript and PostgreSQL/pgvector} on LLM agents, RAG and evaluation pipelines.
+Available \textbf{immediately for a 3 to 6 month full-time onsite internship} --- Gujarat or Pune.
 
-% ---------------- Skills ----------------
 \section{Technical Skills}
 \begin{itemize}
-  \item \textbf{Languages:} JavaScript, TypeScript, Python, Java, SQL
-  \item \textbf{Frontend:} React.js, Next.js, Tailwind CSS, Zustand (State Management)
-  \item \textbf{Backend:} Node.js, Express.js, Next.js API Routes, FastAPI, RESTful APIs, JWT Authentication
-  \item \textbf{AI \& LLM:} OpenAI API, RAG, Vector Search (Chroma, pgvector), Ollama, Prompt Engineering, LLM Evaluation (Precision/Recall/F1)
-  \item \textbf{Databases:} MongoDB (Mongoose), PostgreSQL, MySQL, SQLite
-  \item \textbf{DevOps \& Tools:} Git, GitHub Actions, CI/CD, Docker, AWS, Linux (Bash), Claude Code
+\item \textbf{Languages:} Python, TypeScript, JavaScript, Java, SQL
+\item \textbf{AI \& LLM:} OpenAI API, Anthropic API, Ollama (local models), Agents \& Tool Use, MCP, RAG, Embeddings \& Retrieval, Vector Databases, Structured Outputs, Prompt Engineering, LLM Evaluation (Precision/Recall/F1, AUC), Claude Code
+\item \textbf{Frontend:} React.js, Next.js, HTML, CSS, Tailwind CSS, Zustand (State Management), Zod
+\item \textbf{Backend:} FastAPI, Node.js, Express.js, Next.js API Routes, RESTful APIs, JWT Authentication, Webhooks
+\item \textbf{Databases:} PostgreSQL, pgvector, SQLite, MongoDB (Mongoose), MySQL
+\item \textbf{DevOps \& Tools:} Git, GitHub Actions, CI/CD, Docker, Vercel, Linux (Bash), pytest, Vitest, Playwright
 \end{itemize}
 
-% ---------------- Experience ----------------
-\section{Experience}
-\textbf{Software Development Engineer Intern} \hfill Sep 2025 -- Nov 2025 \\
-{\parfillskip=0pt\relax \href{https://www.culturex.ai/}{CultureX Entertainment Private Limited}\hfill\textit{Onsite}\par}
+\section{Work Experience}
+\hl{Software Development Engineer Intern}{Sep 2025 -- Nov 2025}
+\lnk{https://www.culturex.ai/}{CultureX Entertainment Private Limited}\hfill\textit{Onsite}\par
 \begin{itemize}
-  \item Built the Shopify Coupons Listing module end to end, from Next.js API routes to reusable React.js and Tailwind CSS components, cutting development time for new features by \textbf{30\%}.
-  \item Implemented Link Tracker across the stack, writing server-side data flows with Next.js API routes and Server Actions plus the dashboard UI that consumed them, giving users real-time engagement visibility.
-  \item Engineered global state management with Zustand and enforced type-safety with Zod, reducing runtime UI errors by \textbf{25\%}.
-  \item Improved Core Web Vitals by restructuring components and adding analytics instrumentation to locate slow render paths.
-  % VERIFY: added to capture "Agile" + "code review" keywords. Adjust to your actual process or delete.
-  \item Reviewed pull requests and shipped weekly releases in an Agile team workflow.
+\item Built the Shopify Coupons Listing module end to end on a weekly Agile release cycle, from Next.js API routes to a reusable React.js and Tailwind CSS component set that later screens consumed.
+\item Implemented Link Tracker across the stack, writing server-side data flows with Next.js API routes and Server Actions plus the dashboard UI that consumed them, giving users real-time engagement visibility.
+\item Engineered global state management with Zustand and typed every API boundary and form with Zod schemas across the dashboard, removing untyped props and shared state as a source of runtime UI errors.
+\item Improved Core Web Vitals by restructuring components and adding analytics instrumentation to locate slow render paths.
 \end{itemize}
 
-% ---------------- Projects ----------------
 \section{Projects}
-
-\textbf{Code Review Agent: Lens-Based PR Reviewer and GitHub App} \hfill \href{https://akashkuushwahaa.vercel.app/code-review-demo.mp4}{\textbf{[Demo]}} \textbar\ \href{https://github.com/akashkuushwahaa/code-review-agent}{\textbf{[GitHub]}} \\
-{\small\textit{Python, OpenAI API, RAG, tree-sitter, FastAPI, Next.js, SQLite, Docker, GitHub Apps \& Actions}}
+\hl{Code Review Agent: Lens-Based PR Reviewer and GitHub App}{\lnk{https://akashkuushwahaa.vercel.app/code-review-demo.mp4}{\textbf{[Demo]}} | \lnk{https://github.com/akashkuushwahaa/code-review-agent}{\textbf{[GitHub]}}}
+\stack{Python, OpenAI \& Anthropic APIs, RAG, tree-sitter, FastAPI, Next.js, SQLite, Docker, GitHub Apps \& Actions, CLI}
 \begin{itemize}
-  \item Built an advisory PR reviewer from seven narrow lenses (security, correctness, dependencies, performance, infra, tests, maintainability), each gated on its own labeled eval set at $\geq$ 0.80 precision over three runs before it ships on by default.
-  \item Added a verifier that must quote the added lines or withdraw, raising security precision from \textbf{0.87 to 1.00} at 0.99 recall; cross-file context (tree-sitter chunks, numpy store) had raised F1 from \textbf{0.82 to 0.914}.
-  \item Shipped one-click fixes (100\% of proposals parse and pass on ten mechanical cases), a PR summary, per-repository memory of rejected findings, and a GitHub App with a webhook worker and Next.js dashboard beside the CLI, pre-push hook and Action.
+\item Security precision rose \textbf{0.87 to 1.00} at 0.99 recall on a labelled eval set, via a verifier that must quote added lines or withdraw.
+\item F1 rose from \textbf{0.82 to 0.914} after adding cross-file context built from tree-sitter chunks and a numpy embedding store.
+\item Seven narrow lenses ship on by default only after clearing 0.80 precision over three runs on their own labelled eval sets.
+\item Ships as a GitHub App with webhook worker, Next.js dashboard, per-repository memory of rejected findings, and one-click fixes passing \textbf{10 of 10} mechanical cases.
+\end{itemize}
+\vspace{3pt}
+\hl{Shortlist: Self-Hosted AI Job Search Agent}{\lnk{https://shortlist-five-virid.vercel.app/}{\textbf{[Live]}} | \lnk{https://github.com/akashkuushwahaa/Self-Hosted-AI-Job-Search-Agent}{\textbf{[GitHub]}}}
+\stack{Next.js, TypeScript, PostgreSQL, pgvector, Drizzle, Ollama, pg-boss, Playwright, Zod, Vitest, GitHub Actions, MCP}
+\begin{itemize}
+\item Runs on local models with no paid APIs, pulling about \textbf{8,000 jobs from 45 companies} across six public career-board systems through Zod-validated fetchers.
+\item AUC rose \textbf{0.84 to 0.91} and location accuracy \textbf{5/9 to 9/9} on a labelled eval, fusing keyword and pgvector search by reciprocal rank.
+\item Resume tailoring removed \textbf{18 unsupported points across five postings} by keeping a point only when its evidence appears in the resume.
+\item Adds pg-boss workers with daily refresh, headless-browser company briefs, a drag-and-drop tracker, a six-tool MCP server, and a free Vercel demo mode.
 \end{itemize}
 
-\vspace{0.8mm}
-
-\textbf{Shortlist: Self-Hosted AI Job Search Agent} \hfill \href{https://shortlist-five-virid.vercel.app}{\textbf{[Live]}} \textbar\ \href{https://github.com/akashkuushwahaa/Self-Hosted-AI-Job-Search-Agent}{\textbf{[GitHub]}} \\
-{\small\textit{TypeScript, Next.js, PostgreSQL, pgvector, Ollama, pg-boss, Playwright, MCP}}
-\begin{itemize}
-  \item Built a job search agent over live postings from 45 companies' career boards: hybrid search (full-text and pgvector, reciprocal rank fusion) and fit scores from a local LLM, with seniority and location rules enforced in code.
-  \item Checked model output against its source: company briefs and tailored resume points keep only claims backed by the crawled pages or the user's resume.
-  \item Ran ingest, embedding and scoring daily on a Postgres-backed queue with live progress over server-sent events, and shipped a free public demo on Postgres compiled to WASM.
-\end{itemize}
-
-% ---------------- Education ----------------
 \section{Education}
+\hl{Bachelor of Engineering in Computer Science \& Engineering (AI \& ML)}{\textit{2024 -- 2027 (Expected)}}
+SAL Institute of Technology and Engineering Research (GTU)\hfill\textit{Gujarat, India}
 
-\textbf{Bachelor of Technology in Computer Science \& Engineering (AI \& ML)} \hfill \textit{Expected Graduation: 2027} \\
-SAL Institute of Technology and Engineering Research \hfill \textit{Gujarat, India}
-
+\section{Coding Profile \& Coursework}
+\textbf{LeetCode:} \lnk{https://leetcode.com/u/akashkuushwahaa/}{leetcode.com/u/akashkuushwahaa} --- 160+ problems solved in Java.\par
+\textbf{Coursework:} Data Structures \& Algorithms, DBMS, Operating Systems, Computer Networks, OOP, Machine Learning
 \end{document}

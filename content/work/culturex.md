@@ -19,9 +19,8 @@ server-side data flow and the interface that consumed it.
 **Shopify Coupons Listing module, end to end.** Next.js API routes on the server,
 React and Tailwind on the client. What made it worth doing twice over was
 noticing that the same table, filter, and empty-state patterns were being
-rewritten for every surface. Factoring them into reusable components **cut
-development time for new features by 30%**, measured against subsequent feature
-work.
+rewritten for every surface. I factored them into reusable components, and the
+screens built after it consumed that set instead of starting over.
 
 **Link Tracker, across the stack.** I wrote the server-side data flows with
 Next.js API routes and Server Actions, then the dashboard UI that consumed them,
@@ -34,8 +33,9 @@ component.
 **Global state with Zustand and Zod.** State was spread across component trees
 and prop chains, and the failures it caused were the annoying kind: undefined
 reaching a render, a shape changing under a consumer. Moving global state into
-Zustand and validating responses with Zod schemas at the boundary **reduced
-runtime UI errors by 25%**. Zod is what did most of that work. A malformed
+Zustand and typing every API boundary and form with Zod schemas removed untyped
+props and shared state as a source of runtime UI errors. Zod is what did most of
+that work. A malformed
 response now fails loudly at the fetch instead of quietly three components later.
 
 **Core Web Vitals.** Restructured components and added analytics instrumentation

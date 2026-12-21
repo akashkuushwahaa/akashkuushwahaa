@@ -38,7 +38,7 @@ export const DATA = {
         },
         {
             title: "Type the boundary",
-            body: "At CultureX, I used Zod to validate API data and Zustand to manage shared state. Together, those changes reduced runtime UI errors by 25%.",
+            body: "At CultureX, I used Zod to validate API data and Zustand to manage shared state. Together, they removed untyped props and shared state as a source of runtime UI errors.",
         },
         {
             title: "Ship weekly, review both ways",
@@ -163,9 +163,9 @@ export const DATA = {
             description:
                 "Full-stack work on a production dashboard, shipping on a weekly release cycle in an Agile team. I owned features end to end: the server-side data flow and the interface that consumed it.",
             bullets: [
-                "Built the Shopify Coupons Listing module end to end, from the Next.js API routes to reusable React and Tailwind components, factoring the repeated table, filter, and empty-state patterns into shared pieces — cutting development time for new features by 30%.",
+                "Built the Shopify Coupons Listing module end to end, from the Next.js API routes to reusable React and Tailwind components, factoring the repeated table, filter, and empty-state patterns into a shared component set that later screens consumed.",
                 "Implemented Link Tracker across the stack, writing the server-side data flows with Next.js API routes and Server Actions plus the dashboard UI that consumed them, so engagement data appeared in real time alongside the rest of the metrics.",
-                "Moved global state into Zustand and enforced type safety with Zod schemas at the API boundary, reducing runtime UI errors by 25%.",
+                "Moved global state into Zustand and typed every API boundary and form with Zod schemas, removing untyped props and shared state as a source of runtime UI errors.",
                 "Restructured components and added analytics instrumentation to locate slow render paths, improving Core Web Vitals.",
                 "Shipped weekly with pull request reviews in both directions — the review culture was the fastest feedback loop I have had on how I structure components.",
             ],
