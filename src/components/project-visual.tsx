@@ -297,94 +297,6 @@ function Shot({
     );
 }
 
-function Request({
-    method,
-    path,
-    status,
-    time,
-    note,
-}: {
-    method: string;
-    path: string;
-    status: number;
-    time: string;
-    note?: string;
-}) {
-    return (
-        <p className="flex flex-wrap gap-x-3">
-            <span className="t-magenta w-[4ch]">{method}</span>
-            <span>{path}</span>
-            <span className={status < 400 ? "t-green" : "t-red"}>{status}</span>
-            <span className="t-dim">{time}</span>
-            {note && <span className="t-dim">· {note}</span>}
-        </p>
-    );
-}
-
-function SubscriptionApi() {
-    const at = { dir: "subscription-tracker", branch: "main" };
-    return (
-        <Terminal title="subscription-tracker — node · 104×30">
-            <Prompt {...at}>npm run dev</Prompt>
-            <p className="t-dim">[nodemon] starting `node app.js`</p>
-            <p>
-                <span className="t-green">✔</span> MongoDB connected{" "}
-                <span className="t-dim">(development)</span>
-            </p>
-            <p>
-                <span className="t-green">✔</span> API listening on{" "}
-                <span className="t-cyan">http://localhost:5500</span>
-            </p>
-            <p>
-                <span className="t-green">✔</span> renewal reminders scheduled{" "}
-                <span className="t-dim">cron 0 9 * * *</span>
-            </p>
-            <Blank />
-            <Request
-                method="POST"
-                path="/api/v1/auth/sign-in"
-                status={200}
-                time="84.2 ms"
-            />
-            <Request
-                method="POST"
-                path="/api/v1/subscriptions"
-                status={201}
-                time="42.3 ms"
-                note="arcjet allow · rate 96/100"
-            />
-            <Request
-                method="GET"
-                path="/api/v1/subscriptions/sub_8fa21"
-                status={200}
-                time="7.9 ms"
-            />
-            <Request
-                method="POST"
-                path="/api/v1/subscriptions"
-                status={429}
-                time="1.1 ms"
-                note="arcjet deny · rate limit"
-            />
-            <Request
-                method="GET"
-                path="/api/v1/users/6f1a"
-                status={403}
-                time="2.4 ms"
-                note="role: user ≠ admin"
-            />
-            <Blank />
-            <p className="t-dim">
-                [cron] renewal sweep · 3 subscriptions renew in 7 days · 3
-                reminders sent
-            </p>
-            <p>
-                <span aria-hidden className="terminal-cursor" />
-            </p>
-        </Terminal>
-    );
-}
-
 function OnCallCopilot() {
     const at = { dir: "on-call-copilot", branch: "main" };
     return (
@@ -416,7 +328,6 @@ function OnCallCopilot() {
 const VISUALS: Record<string, () => React.JSX.Element> = {
     "code-review-agent": CodeReview,
     "on-call-copilot": OnCallCopilot,
-    "subscription-tracker": SubscriptionApi,
 };
 
 // Stands in for the product screenshots an image-led layout expects. Each one

@@ -749,9 +749,6 @@ section[id] {
         hsl(var(--muted))
     );
 }
-.project-stage[data-project="subscription-tracker"] {
-    background: color-mix(in srgb, hsl(var(--blue)) 14%, hsl(var(--muted)));
-}
 
 .particle-text[data-ready="true"] > .particle-source {
     opacity: 0;

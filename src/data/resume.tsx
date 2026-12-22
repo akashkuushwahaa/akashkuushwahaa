@@ -8,18 +8,19 @@ export const DATA = {
     locationLink: "https://www.google.com/maps/place/ahmedabad",
     description: "AI engineer • LLM apps, agents and evals in TypeScript and Python",
     summary:
-        "I build LLM applications and AI agents in TypeScript and Python, and the evals and guardrails that make them safe to ship.\n\nThe work I care about sits where a product meets a model. It is easy to get a language model to produce something that looks correct. Getting it to produce something correct enough to put in front of a user, repeatedly, is a different problem, and it turns out to be an engineering problem more than a prompting one: retrieval, evaluation, guardrails, and knowing when to keep a human in the loop.\n\nThat is what the [Code Review Agent](/projects/code-review-agent) taught me. Its first version went from 0.82 to 0.914 F1 without a prompt change, because the retrieval changed. Its second version grew into seven measured lenses and a verifier that has to quote its evidence or withdraw, which took the security lens from 0.87 precision to 1.00. I only knew any of that because the labeled sets came before the prompts.\n\nBefore that I spent three months as an SDE intern at [CultureX](https://www.culturex.ai), shipping full-stack dashboard features on a weekly release cycle — the Next.js API routes behind them and the React interfaces on top. I am finishing a B.Tech in Computer Science & Engineering (AI & ML) at SAL Institute of Technology, expected 2027, and I am currently open to work.",
+        "I build LLM applications and AI agents in TypeScript and Python, and the evals and guardrails that make them safe to ship.\n\nThe work I care about sits where a product meets a model. It is easy to get a language model to produce something that looks correct. Getting it to produce something correct enough to put in front of a user, repeatedly, is a different problem, and it turns out to be an engineering problem more than a prompting one: retrieval, evaluation, guardrails, and knowing when to keep a human in the loop.\n\nThat is what the [Code Review Agent](/projects/code-review-agent) taught me. Its first version went from 0.82 to 0.914 F1 without a prompt change, because the retrieval changed. Its second version grew into seven measured lenses and a verifier that has to quote its evidence or withdraw, which took the security lens from 0.87 precision to 1.00. I only knew any of that because the labeled sets came before the prompts.\n\nBefore that I spent three months as an SDE intern at [CultureX](https://www.culturex.ai), shipping full-stack dashboard features on a weekly release cycle — the Next.js API routes behind them and the React interfaces on top. I am finishing a B.E. in Computer Science & Engineering (AI & ML) at SAL Institute of Technology, 2023–2027 (expected), and I am available now for a 3 to 6 month full-time onsite internship in Gujarat.",
+    availability:
+        "Available now for a 3 to 6 month full-time onsite internship in Gujarat.",
     hero: {
         role: "AI engineer",
         focus: "LLM apps, agents and evals in TypeScript and Python",
         headlineBefore: "I make language models ",
-        headlineAccent: "behave",
-        headlineAfter: " in production.",
+        headlineAccent: "prove",
+        headlineAfter: " their answers.",
         sub: "Retrieval, evaluation and guardrails — the engineering between a demo that looks right and a product that is right.",
     },
     cta: {
-        title: "Have something that needs to work, not just demo?",
-        body: "I am looking for engineering work on products that put a model in front of real users.",
+        title: "Hiring an intern in Gujarat?\nI can start now, full-time and onsite, for 3 to 6 months.",
         action: "Email me",
     },
     credentials: [
@@ -53,7 +54,6 @@ export const DATA = {
             "OpenAI API",
             "LangGraph",
             "RAG",
-            "Chroma",
             "pgvector",
             "Ollama",
             "Playwright",
@@ -75,9 +75,8 @@ export const DATA = {
             "Server Actions",
             "FastAPI",
             "REST APIs",
-            "JWT",
         ],
-        Data: ["PostgreSQL", "MongoDB", "MySQL", "SQLite", "Redis", "Chroma"],
+        Data: ["PostgreSQL", "MongoDB", "MySQL", "SQLite", "Redis"],
         Tooling: [
             "Git",
             "GitHub Actions",
@@ -88,7 +87,6 @@ export const DATA = {
             "AWS",
             "Linux",
             "Streamlit",
-            "Arcjet",
             "Claude Code",
         ],
     } as Record<string, string[]>,
@@ -106,7 +104,6 @@ export const DATA = {
         "Zod",
         "OpenAI API",
         "GitHub Actions",
-        "Chroma",
         "JavaScript",
         "Tailwind CSS",
         "Node.js",
@@ -118,7 +115,6 @@ export const DATA = {
         "REST APIs",
         "SQLite",
         "Git",
-        "JWT Auth",
         "Streamlit",
         "pgvector",
         "Ollama",
@@ -127,7 +123,6 @@ export const DATA = {
         "Linux",
         "AWS",
         "CI/CD",
-        "Arcjet",
     ],
     contact: {
         email: "akashkuushwahaa@gmail.com",
@@ -191,7 +186,7 @@ export const DATA = {
         {
             school: "SAL Institute of Technology and Engineering Research",
             href: "https://sal.edu.in/",
-            degree: "B.Tech in Computer Science & Engineering (AI & ML)",
+            degree: "B.E. in Computer Science & Engineering (AI & ML)",
             logoUrl: "",
             start: "2023",
             end: "2027 (expected)",
@@ -309,45 +304,23 @@ export const DATA = {
             ],
         },
         {
-            slug: "subscription-tracker",
-            title: "Enterprise Subscription Management API",
-            href: "/projects/subscription-tracker",
-            dates: "Solo build",
-            outcome:
-                "The whole subscription lifecycle, rate-limited at the edge",
-            featured: true,
-            description:
-                "A REST API covering the full subscription lifecycle: JWT auth, role-scoped routes, edge rate limiting and bot detection, and renewal reminders that run on a schedule rather than on request traffic.",
-            metric: null,
-            technologies: ["Node.js", "Express.js", "MongoDB", "Arcjet"],
-            links: [
-                {
-                    type: "Case study",
-                    href: "/projects/subscription-tracker",
-                    icon: <Icons.globe className="size-3" />,
-                },
-                {
-                    type: "Source",
-                    href: "https://github.com/akashkuushwahaa/subscription-tracker",
-                    icon: <Icons.github className="size-3" />,
-                },
-            ],
-        },
-        {
             slug: "job-application-assistant",
             title: "Job Application Assistant",
             href: "/projects/job-application-assistant",
             dates: "Solo build",
-            outcome: "Twenty-five minutes of tailoring down to under one",
+            outcome:
+                "One structured call returns the fit, the gaps and editable drafts",
             featured: false,
             description:
-                "A four-stage LLM pipeline that matches a resume to a job post, names the gaps, drafts the cover letter, and rewrites the resume — with every claim bound to facts in the parsed resume.",
-            metric: {
-                label: "Time per tailored application",
-                from: "~25 min",
-                to: "under 1 min",
-            },
-            technologies: ["Python", "OpenAI API", "Streamlit", "pdfplumber"],
+                "One structured-output model call that compares a resume with a job post, names the gaps, and drafts a cover letter, bullet rewrites and interview questions. The prompt restricts it to resume facts, and a person reviews every draft.",
+            metric: null,
+            technologies: [
+                "Python",
+                "OpenAI API",
+                "Pydantic",
+                "Streamlit",
+                "pdfplumber",
+            ],
             links: [
                 {
                     type: "Case study",

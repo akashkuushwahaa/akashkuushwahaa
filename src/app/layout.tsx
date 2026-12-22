@@ -19,10 +19,12 @@ export const metadata: Metadata = {
         template: `%s | ${DATA.name}`,
     },
     description: DATA.description,
+    // "./" resolves to the path of whichever page inherits it.
+    alternates: { canonical: "./" },
     openGraph: {
         title: DATA.name,
         description: DATA.description,
-        url: DATA.url,
+        url: "./",
         siteName: DATA.name,
         locale: "en_US",
         type: "website",

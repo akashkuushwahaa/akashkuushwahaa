@@ -23,7 +23,7 @@ knowing when to keep a human in the loop.
 
 - Shipped full-stack dashboard features as an SDE intern at [CultureX](https://www.culturex.ai) — the Next.js API routes and the React interfaces on top
 - Building agent tooling that is measured rather than asserted: labeled eval sets, precision/recall, A/B'd retrieval
-- Finishing a B.Tech in Computer Science & Engineering (AI & ML), expected 2027
+- Finishing a B.E. in Computer Science & Engineering (AI & ML), 2023–2027 (expected)
 - Open to collaboration on AI-agent and developer-tooling projects
 
 ---
@@ -52,7 +52,6 @@ knowing when to keep a human in the loop.
 **AI & LLM**
 ![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white)
 ![RAG](https://img.shields.io/badge/RAG-1a1a1a?style=flat-square)
-![Chroma](https://img.shields.io/badge/Chroma-FF6B6B?style=flat-square)
 
 **Data & Infra**
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
@@ -75,8 +74,7 @@ decisions that mattered, what the numbers did, and what I would change.
 | [Code Review Agent](https://github.com/akashkuushwahaa/code-review-agent) | Advisory PR reviewer built from narrow, measured lenses: security, correctness, dependencies, performance, infra. A verifier must quote the evidence or withdraw, fixes arrive as one-click suggestion blocks, and rejected findings are remembered per repository. Runs as a CLI, a pre-push hook, a GitHub Action or a GitHub App | Security precision **0.87 → 1.00** with the verifier; F1 0.82 → 0.914 from retrieval alone |
 | [Shortlist](https://shortlist-five-virid.vercel.app) | Self-hosted AI job search agent ([source](https://github.com/akashkuushwahaa/Self-Hosted-AI-Job-Search-Agent)). Hybrid search over live career-board jobs, fit scores from a local LLM with rules enforced in code, headless-browser company research, application tracker, MCP server | Nonsense-query results **100 → 0** with a measured distance cutoff |
 | [On-call Copilot](https://github.com/akashkuushwahaa/On-call-Copilot) *(in progress)* | AI incident copilot for Kubernetes. Diagnoses alerts from cluster evidence, checks every quote in code, and proposes a rollback, restart or scale-up that runs only after a human approves it in Discord. LangGraph, Redis, Helm, Terraform | AWS test run: **3 of 3** injected faults diagnosed with verified quotes; accuracy eval is next |
-| [Subscription API](https://github.com/akashkuushwahaa/subscription-tracker) | Full subscription lifecycle over REST — JWT auth, role-scoped routes, edge rate limiting and bot detection, scheduled renewal reminders | — |
-| [Job Application Assistant](https://github.com/akashkuushwahaa/job-application-assistant) | Four-stage LLM pipeline that matches a resume to a posting, names the gaps, drafts the letter, rewrites the resume — every claim bound to a parsed fact | **~25 min → under 1 min** per tailored application |
+| [Job Application Assistant](https://github.com/akashkuushwahaa/job-application-assistant) | One structured-output model call that compares a resume with a posting, names the gaps, and drafts a cover letter, bullet rewrites and interview questions for review. The prompt restricts it to resume facts; Pydantic validates the structure | — |
 
 Also on GitHub: [research-copilot](https://github.com/akashkuushwahaa/research-copilot),
 [local-task-agent](https://github.com/akashkuushwahaa/local-task-agent),

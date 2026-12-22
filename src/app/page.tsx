@@ -44,6 +44,11 @@ export default function Page() {
                     <p className="max-w-[52ch] text-pretty text-lg leading-relaxed text-muted-foreground sm:text-2xl sm:leading-relaxed">
                         <AnimatedText delay={120}>{DATA.hero.sub}</AnimatedText>
                     </p>
+                    <p className="max-w-[52ch] text-pretty text-base font-medium">
+                        <AnimatedText delay={160}>
+                            {DATA.availability}
+                        </AnimatedText>
+                    </p>
                 </div>
             </section>
 
@@ -200,9 +205,7 @@ export default function Page() {
             <section id="contact">
                 <ScrollReveal className="flex flex-col items-start gap-9 pt-12 sm:pt-16">
                     <h2 className="whitespace-pre-line text-pretty text-2xl font-medium leading-tight tracking-ui">
-                        <AnimatedText>
-                            {DATA.cta.title.replace(", ", ",\n")}
-                        </AnimatedText>
+                        <AnimatedText>{DATA.cta.title}</AnimatedText>
                     </h2>
                     <Link
                         href={`mailto:${DATA.contact.email}`}
