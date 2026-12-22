@@ -385,8 +385,37 @@ function SubscriptionApi() {
     );
 }
 
+function OnCallCopilot() {
+    const at = { dir: "on-call-copilot", branch: "main" };
+    return (
+        <Terminal title="on-call-copilot — bash · 104×30">
+            <Prompt {...at}>scripts/smoke.sh --approve</Prompt>
+            <p>=== approve bad_probe</p>
+            <p className="t-dim">injected bad_probe on deploy/orders -n demo</p>
+            <p>
+                incident <span className="t-cyan">45104155dbb1</span>{" "}
+                <span className="t-yellow">awaiting_approval</span>; approving
+            </p>
+            <p>
+                status=<span className="t-green">resolved</span>
+            </p>
+            <p className="t-green">
+                OK approve bad_probe -&gt; incident:45104155dbb1
+            </p>
+            <Blank />
+            <Prompt {...at}>
+                kubectl -n copilot exec deploy/oncall-copilot -- python -m
+                copilot.approve 45104155dbb1 approve
+            </Prompt>
+            <p className="t-red">not claimed: handled</p>
+            <Prompt {...at} />
+        </Terminal>
+    );
+}
+
 const VISUALS: Record<string, () => React.JSX.Element> = {
     "code-review-agent": CodeReview,
+    "on-call-copilot": OnCallCopilot,
     "subscription-tracker": SubscriptionApi,
 };
 

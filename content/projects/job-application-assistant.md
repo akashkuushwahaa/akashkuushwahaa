@@ -5,7 +5,7 @@ summary: A four-stage LLM pipeline that matches a resume to a job post and draft
 tags: [Python, OpenAI API, Streamlit, pdfplumber]
 repo: https://github.com/akashkuushwahaa/job-application-assistant
 role: Solo build
-order: 4
+order: 5
 ---
 
 # Job Application Assistant

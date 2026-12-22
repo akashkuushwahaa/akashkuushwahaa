@@ -1,5 +1,5 @@
 \documentclass[10pt,a4paper]{article}
-\usepackage[margin=0.6in,top=0.42in,bottom=0.35in]{geometry}
+\usepackage[margin=0.5in,top=0.42in,bottom=0.35in]{geometry}
 \usepackage{fontspec}
 % Latin Modern Sans loaded by file (Tectonic has no system font), with the same optical sizes the name lookup picks
 \setmainfont{lmsans10}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-oblique,BoldItalicFont=*-boldoblique,
@@ -21,7 +21,7 @@
 \newcommand{\hl}[2]{\textbf{#1}\hfill #2\par}
 \newcommand{\stack}[1]{{\footnotesize\textcolor{sub}{\textit{#1}}}\par\vspace{1pt}}
 \begin{document}
-\fontsize{9.6}{11.4}\selectfont
+\fontsize{9.2}{10.7}\selectfont
 \begin{center}
 {\fontsize{22}{26}\selectfont Akash Kushwaha}\\[4pt]
 {\small AI / Full-Stack Engineer $\cdot$ B.E. CSE (AI \& ML), 2027}\\[3pt]
@@ -37,11 +37,11 @@ Available \textbf{immediately for a 3 to 6 month full-time onsite internship} --
 \section{Technical Skills}
 \begin{itemize}
 \item \textbf{Languages:} Python, TypeScript, JavaScript, Java, SQL
-\item \textbf{AI \& LLM:} OpenAI API, Anthropic API, Ollama (local models), Agents \& Tool Use, MCP, RAG, Embeddings \& Retrieval, Vector Databases, Structured Outputs, Prompt Engineering, LLM Evaluation (Precision/Recall/F1, AUC), Claude Code
+\item \textbf{AI \& LLM:} OpenAI API, Anthropic API, Ollama (local models), LangGraph, Agents \& Tool Use, MCP, RAG, Embeddings \& Retrieval, Vector Databases, Structured Outputs, Prompt Engineering, LLM Evaluation (Precision/Recall/F1, AUC), Claude Code
 \item \textbf{Frontend:} React.js, Next.js, HTML, CSS, Tailwind CSS, Zustand (State Management), Zod
 \item \textbf{Backend:} FastAPI, Node.js, Express.js, Next.js API Routes, RESTful APIs, JWT Authentication, Webhooks
-\item \textbf{Databases:} PostgreSQL, pgvector, SQLite, MongoDB (Mongoose), MySQL
-\item \textbf{DevOps \& Tools:} Git, GitHub Actions, CI/CD, Docker, Vercel, Linux (Bash), pytest, Vitest, Playwright
+\item \textbf{Databases:} PostgreSQL, pgvector, SQLite, Redis, MongoDB (Mongoose), MySQL
+\item \textbf{DevOps \& Tools:} Git, GitHub Actions, CI/CD, Docker, Kubernetes, Helm, Terraform, AWS, Vercel, Linux (Bash), pytest, Vitest, Playwright
 \end{itemize}
 
 \section{Work Experience}
@@ -71,6 +71,14 @@ Available \textbf{immediately for a 3 to 6 month full-time onsite internship} --
 \item AUC rose \textbf{0.84 to 0.91} and location accuracy \textbf{5/9 to 9/9} on a labelled eval, fusing keyword and pgvector search by reciprocal rank.
 \item Resume tailoring removed \textbf{18 unsupported points across five postings} by keeping a point only when its evidence appears in the resume.
 \item Adds pg-boss workers with daily refresh, headless-browser company briefs, a drag-and-drop tracker, a six-tool MCP server, and a free Vercel demo mode.
+\end{itemize}
+\vspace{3pt}
+\hl{On-call Copilot: Kubernetes Incident Agent (In Progress)}{\lnk{https://akashkuushwahaa.vercel.app/projects/on-call-copilot}{\textbf{[Case Study]}} | \lnk{https://github.com/akashkuushwahaa/On-call-Copilot}{\textbf{[GitHub]}}}
+\stack{Python, LangGraph, Gemini, FastAPI, Redis, Kubernetes, Helm, Terraform, AWS, Discord, GitHub Actions}
+\begin{itemize}
+\item Turns Alertmanager alerts into root-cause diagnoses, with code that drops any quote not found in the cluster evidence.
+\item Gates rollback, restart and scale-up behind single-use Discord approvals that survive restarts, backed by least-privilege RBAC.
+\item Deployed to AWS with Terraform on a self-terminating k3s instance; diagnosed \textbf{3 of 3} injected faults with verified quotes.
 \end{itemize}
 
 \section{Education}

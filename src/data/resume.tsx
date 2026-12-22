@@ -51,6 +51,7 @@ export const DATA = {
         Languages: ["TypeScript", "Python", "JavaScript", "Java", "SQL"],
         "LLM Engineering": [
             "OpenAI API",
+            "LangGraph",
             "RAG",
             "Chroma",
             "pgvector",
@@ -76,11 +77,14 @@ export const DATA = {
             "REST APIs",
             "JWT",
         ],
-        Data: ["PostgreSQL", "MongoDB", "MySQL", "SQLite", "Chroma"],
+        Data: ["PostgreSQL", "MongoDB", "MySQL", "SQLite", "Redis", "Chroma"],
         Tooling: [
             "Git",
             "GitHub Actions",
             "Docker",
+            "Kubernetes",
+            "Helm",
+            "Terraform",
             "AWS",
             "Linux",
             "Streamlit",
@@ -266,6 +270,40 @@ export const DATA = {
                 {
                     type: "Source",
                     href: "https://github.com/akashkuushwahaa/Self-Hosted-AI-Job-Search-Agent",
+                    icon: <Icons.github className="size-3" />,
+                },
+            ],
+        },
+        {
+            slug: "on-call-copilot",
+            title: "On-call Copilot",
+            href: "/projects/on-call-copilot",
+            dates: "Solo build, in progress",
+            outcome:
+                "In progress: it diagnoses Kubernetes alerts from quoted evidence, and no fix runs without approval",
+            featured: true,
+            description:
+                "An AI incident copilot for Kubernetes. When an alert fires, it gathers cluster evidence, diagnoses the root cause with quotes checked in code, and proposes a fix that runs only after a human approves it in Discord. Diagnosis and approval work today; the accuracy eval is next.",
+            metric: null,
+            technologies: [
+                "Python",
+                "LangGraph",
+                "Kubernetes",
+                "Redis",
+                "Helm",
+                "Terraform",
+                "AWS",
+                "FastAPI",
+            ],
+            links: [
+                {
+                    type: "Case study",
+                    href: "/projects/on-call-copilot",
+                    icon: <Icons.globe className="size-3" />,
+                },
+                {
+                    type: "Source",
+                    href: "https://github.com/akashkuushwahaa/On-call-Copilot",
                     icon: <Icons.github className="size-3" />,
                 },
             ],
