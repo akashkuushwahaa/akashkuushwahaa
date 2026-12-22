@@ -127,8 +127,7 @@ removes the fade. Mouse movement is handled on the article and mapped back into
 the visual's box.
 
 **Project visuals.** `project-visual.tsx` renders a per-project mock of what the
-tool actually emits — a flagged diff and review comment, a match score, an API
-response, a pipeline. An image-led layout needs images; these carry information
+tool actually emits, such as review findings or an approval run. An image-led layout needs images; these carry information
 instead of decorating. Where a real recording exists, `project-media.tsx` puts
 it behind a click on the case study only, with the mock as the poster and
 `preload="none"`, so the home page never pulls a video it may not need.

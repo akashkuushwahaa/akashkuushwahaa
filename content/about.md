@@ -23,6 +23,6 @@ At [CultureX](/work/culturex), I spent three months building dashboard features
 from the API through to the React interface. Shipping every week and reviewing
 code with teammates taught me a lot about breaking work into manageable pieces.
 
-I’m finishing a B.Tech in Computer Science & Engineering (AI & ML) at SAL
-Institute of Technology, expected in 2027. I’m open to engineering roles where
+I’m finishing a B.E. in Computer Science & Engineering (AI & ML) at SAL
+Institute of Technology, 2023–2027 (expected). I’m open to engineering roles where
 I can keep building LLM-powered products and agents, and the evals behind them.

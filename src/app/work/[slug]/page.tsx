@@ -1,3 +1,4 @@
+import { alt, size } from "@/app/opengraph-image";
 import { CaseStudy } from "@/components/case-study";
 import { getWorkStudies, getWorkStudy } from "@/data/projects";
 import { DATA } from "@/data/resume";
@@ -30,6 +31,7 @@ export async function generateMetadata(props: {
             description: summary,
             type: "article",
             url: `${DATA.url}/work/${slug}`,
+            images: [{ url: "/opengraph-image", alt, ...size }],
         },
         twitter: {
             card: "summary_large_image",

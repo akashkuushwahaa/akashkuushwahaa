@@ -1,25 +1,24 @@
 ---
 title: Job Application Assistant
 slug: job-application-assistant
-summary: A four-stage LLM pipeline that matches a resume to a job post and drafts the application, cutting 25 minutes to under one.
-tags: [Python, OpenAI API, Streamlit, pdfplumber]
+summary: One structured-output model call that compares a resume with a job post and drafts the cover letter, bullet rewrites and interview questions for you to review.
+tags: [Python, OpenAI API, Pydantic, Streamlit, pdfplumber]
 repo: https://github.com/akashkuushwahaa/job-application-assistant
 role: Solo build
-order: 5
+order: 4
 ---
 
 # Job Application Assistant
 
-An agent that reads your resume and a job post, tells you how well they match,
-drafts the cover letter, and rewrites the resume for the role. Per-application
-effort drops from about 25 minutes to under a minute.
+A workspace that reads your resume and a job post, estimates how well they
+match, and drafts a cover letter, bullet rewrites and interview questions. It
+also tracks each application afterwards. It runs as a Streamlit app or from the
+command line.
 
 ## The problem
 
-Tailoring an application is high-value, low-interest work. Everyone knows a
-targeted resume outperforms a generic one, and almost nobody does it past the
-third application, because the marginal effort is large and the feedback loop is
-weeks long.
+Tailoring an application is useful, repetitive work, and it is easy to stop
+doing it after the first few.
 
 The obvious risk in automating it is worse than wasted time. A model that writes
 a nice cover letter will happily claim you know Kubernetes.
@@ -27,45 +26,39 @@ a nice cover letter will happily claim you know Kubernetes.
 ## How it works
 
 ```pipeline
-parse | pdfplumber turns the resume PDF into structured text; the job posting is pasted in
-match | The first model call: how the parsed resume fits the posting
-gaps | The second: what the posting asks for that the resume does not show
-letter | The third: a cover letter drafted from the match, bound to facts in the parsed resume
-rewrite | The fourth: the resume re-emphasised for the role, never adding what is not there
-review | A human reads everything before anything is sent
+parse | Text is extracted from a PDF, DOCX or TXT resume; the job posting is pasted in | size, page and length limits apply
+generate | One OpenAI call returns the fit analysis, cover letter, bullet suggestions and interview questions together
+validate | The response must match a Pydantic schema, or the run fails with an error | checks structure, not truth
+save | The drafts and job details go to SQLite, or Postgres when hosted | the resume text itself is not stored
+review | You edit the drafts, export the letter and track the application's status
 ```
 
 ## Decisions that mattered
 
-**Four stages instead of one prompt.** A single call asked to analyze, compare,
-and write produces confident mush. Splitting it gives each stage one job and
-makes its output inspectable. When the cover letter is wrong, you can see
-whether the match analysis was wrong first.
+**One structured call.** The analysis and the drafts come back in a single typed
+response, so there is one request to pay for and one schema to validate. The
+trade-off is that no step can be checked or retried on its own.
 
-**Guardrails that bind output to the resume.** Generated text is constrained to
-facts present in the parsed resume, so the assistant can reframe and
-re-emphasize what is there but cannot add what is not. Without that constraint
-the tool would be actively harmful, because the person who gets caught out by an
-invented claim in an interview is the applicant.
+**Grounding by instruction.** The prompt tells the model to use only facts from
+the resume, to mark absent requirements as missing or partial, and to quote the
+resume line behind each rewritten bullet. The schema makes that quote a required
+field. No code compares it with the resume, so an invented claim can still get
+through.
 
-**A human-in-the-loop step that cannot be skipped.** Nothing sends. The pipeline
-ends at a review screen, because the person applying is the one accountable for
-what the application claims.
+**Resume and job post are untrusted input.** Both are passed as data, and the
+prompt tells the model never to follow instructions found inside them.
 
-**Streamlit for the interface.** The value is in the pipeline, not the UI. A
-framework that got a working interface up in an afternoon meant the time went
-into prompt design and guardrails instead.
+**Nothing is sent for you.** The tool ends at editable drafts, because the person
+applying is accountable for what the application claims.
 
 ## Results
 
-| | Before | After |
-|---|---|---|
-| Time per tailored application | ~25 min | **under 1 min** |
-| Claims not grounded in the resume | possible | blocked by guardrails |
+I have not measured its accuracy or the time it saves, so there are no numbers
+here. The test suite covers parsing, storage, exports and the app itself with
+mocked model responses. It does not judge the quality of the output.
 
 ## What I would change
 
-There is no evaluation set. I know the output reads well. I do not have a number
-for how often the match score is right, and after building a labeled eval for
-the Code Review Agent I would not build a scoring feature without one again.
-That is the first thing I would add.
+First, check every quote against the resume text in code and reject the ones that
+are not there. Then build a labeled set for the match score. After building one
+for the Code Review Agent, I would not ship a scoring feature without it again.

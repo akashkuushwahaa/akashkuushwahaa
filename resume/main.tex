@@ -20,6 +20,9 @@
 \newcommand{\lnk}[2]{\href{#1}{\textcolor{lk}{#2}}}
 \newcommand{\hl}[2]{\textbf{#1}\hfill #2\par}
 \newcommand{\stack}[1]{{\footnotesize\textcolor{sub}{\textit{#1}}}\par\vspace{1pt}}
+% No kerning in "AWS": with it, some PDF parsers read "A WS" and miss the keyword
+\newcommand{\AWS}{{\addfontfeatures{Kerning=Off}AWS}}
+\hypersetup{pdftitle={Akash Kushwaha Resume},pdfauthor={Akash Kushwaha}}
 \begin{document}
 \fontsize{9.2}{10.7}\selectfont
 \begin{center}
@@ -32,7 +35,7 @@
 \section{Professional Summary}
 B.E. CSE (AI \& ML) student. Built a code-review agent whose verifier raised security precision from \textbf{0.87 to 1.00} on a labelled eval set.
 Works in \textbf{Python, FastAPI, Next.js, TypeScript and PostgreSQL/pgvector} on LLM agents, RAG and evaluation pipelines.
-Available \textbf{immediately for a 3 to 6 month full-time onsite internship} --- Gujarat or Pune.
+Available \textbf{immediately for a 3 to 6 month full-time onsite internship}.
 
 \section{Technical Skills}
 \begin{itemize}
@@ -41,7 +44,7 @@ Available \textbf{immediately for a 3 to 6 month full-time onsite internship} --
 \item \textbf{Frontend:} React.js, Next.js, HTML, CSS, Tailwind CSS, Zustand (State Management), Zod
 \item \textbf{Backend:} FastAPI, Node.js, Express.js, Next.js API Routes, RESTful APIs, JWT Authentication, Webhooks
 \item \textbf{Databases:} PostgreSQL, pgvector, SQLite, Redis, MongoDB (Mongoose), MySQL
-\item \textbf{DevOps \& Tools:} Git, GitHub Actions, CI/CD, Docker, Kubernetes, Helm, Terraform, AWS, Vercel, Linux (Bash), pytest, Vitest, Playwright
+\item \textbf{DevOps \& Tools:} Git, GitHub Actions, CI/CD, Docker, Kubernetes, Helm, Terraform, \AWS{}, Vercel, Linux (Bash), pytest, Vitest, Playwright
 \end{itemize}
 
 \section{Work Experience}
@@ -58,31 +61,31 @@ Available \textbf{immediately for a 3 to 6 month full-time onsite internship} --
 \hl{Code Review Agent: Lens-Based PR Reviewer and GitHub App}{\lnk{https://akashkuushwahaa.vercel.app/code-review-demo.mp4}{\textbf{[Demo]}} | \lnk{https://github.com/akashkuushwahaa/code-review-agent}{\textbf{[GitHub]}}}
 \stack{Python, OpenAI \& Anthropic APIs, RAG, tree-sitter, FastAPI, Next.js, SQLite, Docker, GitHub Apps \& Actions, CLI}
 \begin{itemize}
-\item Security precision rose \textbf{0.87 to 1.00} at 0.99 recall on a labelled eval set, via a verifier that must quote added lines or withdraw.
-\item F1 rose from \textbf{0.82 to 0.914} after adding cross-file context built from tree-sitter chunks and a numpy embedding store.
-\item Seven narrow lenses ship on by default only after clearing 0.80 precision over three runs on their own labelled eval sets.
-\item Ships as a GitHub App with webhook worker, Next.js dashboard, per-repository memory of rejected findings, and one-click fixes passing \textbf{10 of 10} mechanical cases.
+\item Raised security precision \textbf{0.87 to 1.00} at 0.99 recall on a labelled eval set, via a verifier that must quote added lines or withdraw.
+\item Raised F1 from \textbf{0.82 to 0.914} by adding cross-file context built from tree-sitter chunks and a numpy embedding store.
+\item Gated seven narrow lenses to ship on by default only after clearing 0.80 precision over three runs on their own labelled eval sets.
+\item Shipped as a GitHub App with webhook worker, Next.js dashboard, per-repository memory of rejected findings, and one-click fixes passing \textbf{10 of 10} mechanical cases.
 \end{itemize}
 \vspace{3pt}
 \hl{Shortlist: Self-Hosted AI Job Search Agent}{\lnk{https://shortlist-five-virid.vercel.app/}{\textbf{[Live]}} | \lnk{https://github.com/akashkuushwahaa/Self-Hosted-AI-Job-Search-Agent}{\textbf{[GitHub]}}}
 \stack{Next.js, TypeScript, PostgreSQL, pgvector, Drizzle, Ollama, pg-boss, Playwright, Zod, Vitest, GitHub Actions, MCP}
 \begin{itemize}
-\item Runs on local models with no paid APIs, pulling about \textbf{8,000 jobs from 45 companies} across six public career-board systems through Zod-validated fetchers.
-\item AUC rose \textbf{0.84 to 0.91} and location accuracy \textbf{5/9 to 9/9} on a labelled eval, fusing keyword and pgvector search by reciprocal rank.
-\item Resume tailoring removed \textbf{18 unsupported points across five postings} by keeping a point only when its evidence appears in the resume.
-\item Adds pg-boss workers with daily refresh, headless-browser company briefs, a drag-and-drop tracker, a six-tool MCP server, and a free Vercel demo mode.
+\item Built on local models with no paid APIs, pulling about \textbf{8,000 jobs from 45 companies} across six public career-board systems through Zod-validated fetchers.
+\item Cut results for a nonsense query from \textbf{100 to 0} by adding a measured distance cutoff to hybrid keyword and pgvector search.
+\item Removed \textbf{18 unsupported points across five postings} in resume tailoring by keeping only points with evidence in the resume.
+\item Added pg-boss workers with daily refresh, headless-browser company briefs, a drag-and-drop tracker, a six-tool MCP server, and a free Vercel demo mode.
 \end{itemize}
 \vspace{3pt}
 \hl{On-call Copilot: Kubernetes Incident Agent (In Progress)}{\lnk{https://akashkuushwahaa.vercel.app/projects/on-call-copilot}{\textbf{[Case Study]}} | \lnk{https://github.com/akashkuushwahaa/On-call-Copilot}{\textbf{[GitHub]}}}
-\stack{Python, LangGraph, Gemini, FastAPI, Redis, Kubernetes, Helm, Terraform, AWS, Discord, GitHub Actions}
+\stack{Python, LangGraph, Gemini, FastAPI, Redis, Kubernetes, Helm, Terraform, \AWS{}, Discord, GitHub Actions}
 \begin{itemize}
-\item Turns Alertmanager alerts into root-cause diagnoses, with code that drops any quote not found in the cluster evidence.
-\item Gates rollback, restart and scale-up behind single-use Discord approvals that survive restarts, backed by least-privilege RBAC.
-\item Deployed to AWS with Terraform on a self-terminating k3s instance; diagnosed \textbf{3 of 3} injected faults with verified quotes.
+\item Built a LangGraph agent that turns Alertmanager alerts into diagnoses, dropping any quote not found in cluster evidence.
+\item Gated rollback, restart and scale-up behind single-use Discord approvals that survive restarts, backed by least-privilege RBAC.
+\item Deployed to \AWS{} with Terraform on a self-terminating k3s instance; an approved rollback cleared a live alert on k3d.
 \end{itemize}
 
 \section{Education}
-\hl{Bachelor of Engineering in Computer Science \& Engineering (AI \& ML)}{\textit{2024 -- 2027 (Expected)}}
+\hl{Bachelor of Engineering in Computer Science \& Engineering (AI \& ML)}{\textit{2023 -- 2027 (Expected)}}
 SAL Institute of Technology and Engineering Research (GTU)\hfill\textit{Gujarat, India}
 
 \section{Coding Profile \& Coursework}
