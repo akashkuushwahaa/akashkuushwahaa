@@ -15,16 +15,11 @@
 
 ### About
 
-I build LLM applications and AI agents in TypeScript and Python. The work I care about
-sits where a product meets a model — getting one to produce something *correct
-enough to put in front of a user, repeatedly* turns out to be an engineering
-problem more than a prompting one: retrieval, evaluation, guardrails, and
-knowing when to keep a human in the loop.
-
-- Shipped full-stack dashboard features as an SDE intern at [CultureX](https://www.culturex.ai) — the Next.js API routes and the React interfaces on top
-- Building agent tooling that is measured rather than asserted: labeled eval sets, precision/recall, A/B'd retrieval
-- Finishing a B.E. in Computer Science & Engineering (AI & ML), 2023–2027 (expected)
-- Open to collaboration on AI-agent and developer-tooling projects
+- I build LLM apps and AI agents in TypeScript and Python
+- Focus: retrieval, evaluation, guardrails, human approval
+- Previously SDE intern at [CultureX](https://www.culturex.ai): Next.js, React
+- B.E. in Computer Science & Engineering (AI & ML), 2023–2027 (expected)
+- Available now for a 3 to 6 month full-time onsite internship
 
 ---
 
@@ -51,34 +46,41 @@ knowing when to keep a human in the loop.
 
 **AI & LLM**
 ![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square&logo=langgraph&logoColor=white)
 ![RAG](https://img.shields.io/badge/RAG-1a1a1a?style=flat-square)
+![Ollama](https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-1a1a1a?style=flat-square&logo=modelcontextprotocol&logoColor=white)
+![Evals](https://img.shields.io/badge/Evals-1a1a1a?style=flat-square)
+![Guardrails](https://img.shields.io/badge/Guardrails-1a1a1a?style=flat-square)
 
 **Data & Infra**
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![pgvector](https://img.shields.io/badge/pgvector-4169E1?style=flat-square)
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-FF4438?style=flat-square&logo=redis&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
+![Helm](https://img.shields.io/badge/Helm-0F1689?style=flat-square&logo=helm&logoColor=white)
+![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
 
 ---
 
 ### Selected Work
 
-Each of these has a full write-up on the
-[portfolio](https://akashkuushwahaa.vercel.app/projects) — the problem, the
-decisions that mattered, what the numbers did, and what I would change.
-
-| Project | What it does | Measured |
+| Project | What it does | Result |
 | :--- | :--- | :--- |
-| [Code Review Agent](https://github.com/akashkuushwahaa/code-review-agent) | Advisory PR reviewer built from narrow, measured lenses: security, correctness, dependencies, performance, infra. A verifier must quote the evidence or withdraw, fixes arrive as one-click suggestion blocks, and rejected findings are remembered per repository. Runs as a CLI, a pre-push hook, a GitHub Action or a GitHub App | Security precision **0.87 → 1.00** with the verifier; F1 0.82 → 0.914 from retrieval alone |
-| [Shortlist](https://shortlist-five-virid.vercel.app) | Self-hosted AI job search agent ([source](https://github.com/akashkuushwahaa/Self-Hosted-AI-Job-Search-Agent)). Hybrid search over live career-board jobs, fit scores from a local LLM with rules enforced in code, headless-browser company research, application tracker, MCP server | Nonsense-query results **100 → 0** with a measured distance cutoff |
-| [On-call Copilot](https://github.com/akashkuushwahaa/On-call-Copilot) *(in progress)* | AI incident copilot for Kubernetes. Diagnoses alerts from cluster evidence, checks every quote in code, and proposes a rollback, restart or scale-up that runs only after a human approves it in Discord. LangGraph, Redis, Helm, Terraform | AWS test run: **3 of 3** injected faults diagnosed with verified quotes; accuracy eval is next |
-| [Job Application Assistant](https://github.com/akashkuushwahaa/job-application-assistant) | One structured-output model call that compares a resume with a posting, names the gaps, and drafts a cover letter, bullet rewrites and interview questions for review. The prompt restricts it to resume facts; Pydantic validates the structure | — |
+| [Code Review Agent](https://github.com/akashkuushwahaa/code-review-agent) | Reviews pull requests and quotes its evidence | Security precision **0.87 → 1.00** |
+| [Shortlist](https://shortlist-five-virid.vercel.app) ([source](https://github.com/akashkuushwahaa/Self-Hosted-AI-Job-Search-Agent)) | Self-hosted job search agent on local models | Nonsense-query results **100 → 0** |
+| [On-call Copilot](https://github.com/akashkuushwahaa/On-call-Copilot) *(in progress)* | Diagnoses Kubernetes alerts; fixes need human approval | Approved rollback cleared a live alert (k3d) |
+| [Job Application Assistant](https://github.com/akashkuushwahaa/job-application-assistant) | Compares a resume with a job post and drafts the application | Not measured |
 
-Also on GitHub: [research-copilot](https://github.com/akashkuushwahaa/research-copilot),
-[local-task-agent](https://github.com/akashkuushwahaa/local-task-agent),
-[threads](https://github.com/akashkuushwahaa/threads).
+- Full write-ups: [portfolio](https://akashkuushwahaa.vercel.app/projects)
+- More: [research-copilot](https://github.com/akashkuushwahaa/research-copilot) · [local-task-agent](https://github.com/akashkuushwahaa/local-task-agent) · [threads](https://github.com/akashkuushwahaa/threads)
 
 ---
 
