@@ -40,11 +40,12 @@ Available \textbf{immediately for a 3 to 6 month full-time onsite internship}.
 \section{Technical Skills}
 \begin{itemize}
 \item \textbf{Languages:} Python, TypeScript, JavaScript, Java, SQL
-\item \textbf{AI \& LLM:} OpenAI API, Anthropic API, Ollama (local models), LangGraph, Agents \& Tool Use, MCP, RAG, Embeddings \& Retrieval, Vector Databases, Structured Outputs, Prompt Engineering, LLM Evaluation (Precision/Recall/F1, AUC), Claude Code
-\item \textbf{Frontend:} React.js, Next.js, HTML, CSS, Tailwind CSS, Zustand (State Management), Zod
-\item \textbf{Backend:} FastAPI, Node.js, Express.js, Next.js API Routes, RESTful APIs, JWT Authentication, Webhooks
-\item \textbf{Databases:} PostgreSQL, pgvector, SQLite, Redis, MongoDB (Mongoose), MySQL
-\item \textbf{DevOps \& Tools:} Git, GitHub Actions, CI/CD, Docker, Kubernetes, Helm, Terraform, \AWS{}, Vercel, Linux (Bash), pytest, Vitest, Playwright
+\item \textbf{AI \& LLM:} LangGraph, LLM Agents, RAG, Embeddings, OpenAI API, Anthropic API, Gemini API, Ollama, MCP, LLM Evaluation
+\item \textbf{Frontend:} React.js, Next.js, Tailwind CSS, Zustand
+\item \textbf{Backend:} FastAPI, Node.js, Express.js, REST APIs, Webhooks
+\item \textbf{Databases:} PostgreSQL, pgvector, MongoDB, MySQL, Redis, SQLite
+\item \textbf{DevOps:} Docker, Kubernetes, Helm, Terraform, \AWS{}, GitHub Actions (CI/CD)
+\item \textbf{Tools \& Testing:} Git, Claude Code, pytest, Vitest, Playwright
 \end{itemize}
 
 \section{Work Experience}
@@ -62,9 +63,9 @@ Available \textbf{immediately for a 3 to 6 month full-time onsite internship}.
 \stack{Python, OpenAI \& Anthropic APIs, RAG, tree-sitter, FastAPI, Next.js, SQLite, Docker, GitHub Apps \& Actions, CLI}
 \begin{itemize}
 \item Raised security precision \textbf{0.87 to 1.00} at 0.99 recall on a labelled eval set, via a verifier that must quote added lines or withdraw.
-\item Raised F1 from \textbf{0.82 to 0.914} by adding cross-file context built from tree-sitter chunks and a numpy embedding store.
+\item Raised security F1 from \textbf{0.82 to 0.94} on 18 cases with full-file context, then added cross-file retrieval using tree-sitter and embeddings.
 \item Gated seven narrow lenses to ship on by default only after clearing 0.80 precision over three runs on their own labelled eval sets.
-\item Shipped as a GitHub App with webhook worker, Next.js dashboard, per-repository memory of rejected findings, and one-click fixes passing \textbf{10 of 10} mechanical cases.
+\item Shipped as a GitHub App with webhook worker, Next.js dashboard, per-repository memory of rejected findings, and one-click fixes (\textbf{16 of 16} proposed fixes passed on a 10-case set).
 \end{itemize}
 \vspace{3pt}
 \hl{Shortlist: Self-Hosted AI Job Search Agent}{\lnk{https://shortlist-five-virid.vercel.app/}{\textbf{[Live]}} | \lnk{https://github.com/akashkuushwahaa/Self-Hosted-AI-Job-Search-Agent}{\textbf{[GitHub]}}}
@@ -72,16 +73,17 @@ Available \textbf{immediately for a 3 to 6 month full-time onsite internship}.
 \begin{itemize}
 \item Built on local models with no paid APIs, pulling about \textbf{8,000 jobs from 45 companies} across six public career-board systems through Zod-validated fetchers.
 \item Cut results for a nonsense query from \textbf{100 to 0} by adding a measured distance cutoff to hybrid keyword and pgvector search.
-\item Removed \textbf{18 unsupported points across five postings} in resume tailoring by keeping only points with evidence in the resume.
+\item Removed \textbf{18 unsupported items across five postings} in resume tailoring by keeping only points with evidence in the resume.
 \item Added pg-boss workers with daily refresh, headless-browser company briefs, a drag-and-drop tracker, a six-tool MCP server, and a free Vercel demo mode.
 \end{itemize}
 \vspace{3pt}
-\hl{On-call Copilot: Kubernetes Incident Agent (In Progress)}{\lnk{https://akashkuushwahaa.vercel.app/projects/on-call-copilot}{\textbf{[Case Study]}} | \lnk{https://github.com/akashkuushwahaa/On-call-Copilot}{\textbf{[GitHub]}}}
-\stack{Python, LangGraph, Gemini, FastAPI, Redis, Kubernetes, Helm, Terraform, \AWS{}, Discord, GitHub Actions}
+\hl{On-call Copilot: Kubernetes Incident Agent}{\lnk{https://akashkuushwahaa.vercel.app/on-call-copilot-demo.mp4}{\textbf{[Demo]}} | \lnk{https://github.com/akashkuushwahaa/On-call-Copilot}{\textbf{[GitHub]}}}
+\stack{Python, LangGraph, Gemini, QLoRA (Unsloth), Ollama, FastAPI, Redis, Kubernetes, Helm, Terraform, \AWS{}, Discord, GitHub Actions}
 \begin{itemize}
 \item Built a LangGraph agent that turns Alertmanager alerts into diagnoses, dropping any quote not found in cluster evidence.
-\item Gated rollback, restart and scale-up behind single-use Discord approvals that survive restarts, backed by least-privilege RBAC.
-\item Deployed to \AWS{} with Terraform on a self-terminating k3s instance; an approved rollback cleared a live alert on k3d.
+\item Scored \textbf{100\% category and 83\% action accuracy} over 30 live fault-injection runs on a demo app, with a CI replay gate.
+\item Fine-tuned Qwen3-0.6B (QLoRA) for triage: \textbf{30 of 30} held-out demo alerts vs Gemini's 23, on CPU; \lnk{https://huggingface.co/akashkuushwahaa/oncall-triage-qwen3-0.6b-GGUF}{on Hugging Face}.
+\item Gated rollback, restart and scale-up behind single-use Discord approvals and least-privilege RBAC; deployed to \AWS{} with Terraform.
 \end{itemize}
 
 \section{Education}

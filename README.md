@@ -76,7 +76,7 @@
 | :--- | :--- | :--- |
 | [Code Review Agent](https://github.com/akashkuushwahaa/code-review-agent) | Reviews pull requests and quotes its evidence | Security precision **0.87 → 1.00** |
 | [Shortlist](https://shortlist-five-virid.vercel.app) ([source](https://github.com/akashkuushwahaa/Self-Hosted-AI-Job-Search-Agent)) | Self-hosted job search agent on local models | Nonsense-query results **100 → 0** |
-| [On-call Copilot](https://github.com/akashkuushwahaa/On-call-Copilot) *(in progress)* | Diagnoses Kubernetes alerts; fixes need human approval | Approved rollback cleared a live alert (k3d) |
+| [On-call Copilot](https://github.com/akashkuushwahaa/On-call-Copilot) | Diagnoses Kubernetes alerts; fixes need human approval | Demo app, 30 live runs: category **30/30**, action **25/30** |
 | [Job Application Assistant](https://github.com/akashkuushwahaa/job-application-assistant) | Compares a resume with a job post and drafts the application | Not measured |
 
 - Full write-ups: [portfolio](https://akashkuushwahaa.vercel.app/projects)

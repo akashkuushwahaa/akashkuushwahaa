@@ -1,12 +1,12 @@
 ---
 title: On-call Copilot
 slug: on-call-copilot
-summary: An AI incident copilot for Kubernetes that diagnoses alerts from quoted cluster evidence and proposes a fix that runs only after a human approves it. In progress.
-tags: [Python, LangGraph, Kubernetes, Redis, Helm, Terraform, AWS, FastAPI]
+summary: An AI incident copilot for Kubernetes that diagnoses alerts from quoted cluster evidence and proposes a fix that runs only after a human approves it.
+tags: [Python, LangGraph, Kubernetes, QLoRA, Ollama, Redis, Helm, Terraform, AWS, FastAPI]
 repo: https://github.com/akashkuushwahaa/On-call-Copilot
 featured: true
 role: Solo build
-period: Dec 2026 – present, in progress
+period: Dec 2026
 order: 3
 ---
 
@@ -17,8 +17,9 @@ it gathers evidence, asks an LLM for the root cause, checks the quotes in the
 answer against that evidence, and proposes a fix in Discord. The fix runs only
 after someone with the approver role clicks Approve.
 
-**This project is still in progress.** Diagnosis and fix-with-approval work
-today. The accuracy eval and a fine-tuned triage model come next.
+Over 30 live fault injections on a demo app, it named the right category every
+time and the right action 25 times. A small fine-tuned model does the first
+triage step inside the cluster.
 
 ## The problem
 
@@ -31,9 +32,9 @@ from stopping both.
 ## How it works
 
 ```pipeline
-alert | Alertmanager calls a FastAPI webhook, which queues the alert on a Redis stream | duplicates are dropped by fingerprint
-triage | A LangGraph run starts for the incident, checkpointed in Redis
-evidence | Pod status, events, container logs, rollout history and deployment readiness | read-only
+alert | Alertmanager calls a FastAPI webhook, which queues the alert on a Redis stream | bearer token required, duplicates dropped by fingerprint
+triage | A fine-tuned Qwen3-0.6B on in-cluster Ollama suggests a category | Gemini takes over if it fails or answers "unknown"
+evidence | Pod status, events, container logs, rollout history and deployment readiness | read-only, known secret formats redacted
 diagnose | Gemini names a root cause, quotes the evidence and proposes one action
 verify | Code checks the quotes, the action and its target | anything that fails becomes "no action"
 approve | The graph pauses while Discord shows Approve and Reject | expires after 30 minutes
@@ -66,27 +67,56 @@ two incidents. Approving the second after the cooldown would have restored the
 broken release. The copilot now records the revision it rolled back from and
 refuses to return to it.
 
+**A small model for the small job.** Triage is a short classification on every
+alert, so I fine-tuned Qwen3-0.6B with QLoRA on alerts harvested from fault
+injections. It runs on CPU in the cluster. It also learned to answer "unknown",
+which hands anything unfamiliar to Gemini.
+
 **Cloud that turns itself off.** Terraform brings the stack up on one EC2
 instance with no inbound ports. The instance terminates itself after a set number
 of hours, so a forgotten demo cannot keep running.
 
-## Results so far
+## Results
 
-| | Verified |
+The live eval injects ten kinds of fault, three times each, into a demo app on
+k3d and scores what the copilot does.
+
+| | Live eval, 24 Dec 2026 (30 runs) |
 |---|---|
-| Diagnosis on AWS, 21 Dec 2026 | 3 of 3 injected faults diagnosed with quotes found in the evidence |
-| Approve in Discord, on k3d | `orders` rolled back and the alert cleared |
-| Restart with an approval pending | The approval survived, and Reject then left the cluster unchanged |
-| Second approval of the same incident | Refused |
-| Test suite | 89 tests |
+| Right category | 30 of 30 |
+| Right action | 25 of 30 |
+| Executed fixes that cleared the alert | 19 of 19 |
+| Median time from alert to diagnosis | 14.8 s |
 
-These are live checks, not an accuracy score. On the AWS run, only one of the
-three category labels matched the injected fault.
+The triage step on its own, on 30 held-out demo alerts:
 
-## What comes next
+| Model | Correct | Median latency |
+|---|---|---|
+| Fine-tuned Qwen3-0.6B, laptop CPU | 30 of 30 | 0.71 s |
+| Gemini Flash-Lite | 23 of 30 | 2.21 s |
+| Qwen3-0.6B before fine-tuning, laptop CPU | 15 of 30 | 8.52 s |
 
-The eval is next: a catalog of ten faults, a job that injects them, and a CI gate
-that blocks regressions. It should put a number on the two weak spots I already
-see, category labels that vary between runs and crash diagnoses that often come
-back without quotes. After that, I plan to fine-tune a model of about 0.5B
-parameters for triage and compare it with the larger prompted one.
+On 51 alerts from outside the demo, the fine-tuned model answered "unknown" to
+50 and passed them to Gemini.
+
+Separate live checks, with a person clicking the buttons in Discord on k3d:
+Approve rolled `orders` back and the alert cleared, and a pending approval
+survived a restart.
+
+A replay of the recorded incidents runs in CI and fails if accuracy drops below
+set thresholds. The full numbers, misses included, are in the
+[eval report](https://github.com/akashkuushwahaa/On-call-Copilot/blob/main/eval/REPORT.md),
+and the model is on
+[Hugging Face](https://huggingface.co/akashkuushwahaa/oncall-triage-qwen3-0.6b-GGUF).
+
+## What the numbers don't show
+
+- It is my own demo app and its alerts are templated. The scores show it handles
+  faults it knows, not that it generalises.
+- The run before this one scored 93% on category and 80% on action. I then added
+  category definitions to the prompt, so this is a new run, not a held-out test.
+- A script approved the fixes during the eval.
+- All five action misses ended in "no action" where a fix was expected. Three
+  were connection exhaustion, which it diagnoses but never offers to fix.
+- On AWS only the diagnosis loop has run, on 21 December. It has not been rerun
+  there with the fine-tuned model.
