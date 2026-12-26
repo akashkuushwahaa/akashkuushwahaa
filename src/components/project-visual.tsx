@@ -23,6 +23,10 @@ const MEDIA: Record<string, { src: string; label: string }> = {
         src: "/shortlist-demo.mp4",
         label: "Shortlist demo",
     },
+    "on-call-copilot": {
+        src: "/on-call-copilot-demo.mp4",
+        label: "On-call Copilot demo",
+    },
 };
 
 // Where a real screenshot of the shipped product exists it replaces the
